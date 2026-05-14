@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valença & Associados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 167, 92, 0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      color: #c9a75c;
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: 0.35s ease;
+    }
+
+    .menu a:hover {
+      color: #c9a75c;
+    }
+
+    .hero {
+      height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.82)),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(rgba(201,167,92,0.18), transparent 70%);
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: #c9a75c;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #d0d0d0;
+      margin-bottom: 35px;
+      max-width: 600px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      padding: 16px 34px;
+      background: #c9a75c;
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: 0.6s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #dfbd74;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #c9a75c;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #bdbdbd;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(201,167,92,0.25);
+    }
+
+    .about-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .about-content p {
+      color: #cfcfcf;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      background: #121212;
+      padding: 35px;
+      border-radius: 12px;
+      border: 1px solid rgba(201,167,92,0.15);
+      transition: 0.3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,167,92,0.08), transparent 60%);
+      opacity: 0;
+      transition: 0.35s;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,167,92,0.45);
+    }
+
+    .service-card h4 {
+      color: #c9a75c;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card p {
+      color: #bdbdbd;
+      line-height: 1.8;
+    }
+
+    .numbers {
+      position: relative;
+      background: linear-gradient(135deg,#0c0c0c,#181818);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box {
+      padding: 35px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(201,167,92,0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-box h3 {
+      font-size: 3rem;
+      color: #c9a75c;
+      margin-bottom: 10px;
+    }
+
+    .stat-box p {
+      color: #ccc;
+    }
+
+    .cta {
+      position: relative;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)),
+        url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      padding: 130px 20px;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(201,167,92,0.12), transparent 60%);
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto auto 35px;
+      line-height: 1.8;
+      color: #d7d7d7;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info {
+      background: linear-gradient(180deg,#101010,#090909);
+      padding: 40px;
+      border-radius: 18px;
+      border: 1px solid rgba(201,167,92,0.12);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      font-family: 'Playfair Display', serif;
+      color: #c9a75c;
+    }
+
+    .contact-info p {
+      line-height: 1.8;
+      color: #cfcfcf;
+      margin-bottom: 15px;
+    }
+
+    form {
+      background: linear-gradient(180deg,#101010,#090909);
+      padding: 40px;
+      border-radius: 18px;
+      border: 1px solid rgba(201,167,92,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    input, input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(201,167,92,0.7);
+      box-shadow: 0 0 0 4px rgba(201,167,92,0.08);
+    }
+
+    textarea {
+      transition: 0.3s ease;
+      padding: 16px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: none;
+      height: 150px;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      color: #8f8f8f;
+      font-size: 0.9rem;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 65px;
+      height: 65px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 999;
+    }
+
+    @media(max-width: 900px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">VALENÇA & ASSOCIADOS</div>
+
+        <div class="menu">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#areas">Áreas</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+
+    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1974&auto=format&fit=crop">
+      <source src="https://cdn.pixabay.com/video/2023/02/16/150932-799918627_large.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+      <div class="hero-content">
+        <h1>Excelência jurídica com atuação <span>estratégica</span> e personalizada.</h1>
+
+        <p>
+          Escritório especializado em soluções jurídicas de alto padrão,
+          oferecendo atendimento exclusivo, estratégico e focado em resultados.
+        </p>
+
+        <a href="https://wa.me/5547999999999" class="btn">Falar com Especialista</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Sobre o Escritório</h2>
+        <p>
+          Atuação moderna, estratégica e humanizada para empresas e pessoas físicas.
+        </p>
+      </div>
+
+      <div class="about">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1887&auto=format&fit=crop" alt="advocacia">
+
+        <div class="about-content">
+          <h3>Compromisso com excelência e confiança.</h3>
+
+          <p>
+            A Valença & Associados atua com foco em segurança jurídica, estratégia e atendimento personalizado.
+            Nossa missão é entregar soluções eficientes com transparência, discrição e alta performance.
+          </p>
+
+          <p>
+            Unimos experiência, tecnologia e visão moderna para atender clientes que buscam um suporte jurídico diferenciado.
+          </p>
+
+          <a href="#contato" class="btn">Solicitar Atendimento</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Áreas de Atuação</h2>
+        <p>
+          Atendimento especializado em diferentes segmentos do direito.
+        </p>
+      </div>
+
+      <div class="services">
+
+        <div class="service-card">
+          <h4>Direito Empresarial</h4>
+          <p>
+            Assessoria estratégica para empresas, contratos, recuperação de crédito e planejamento jurídico.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h4>Direito Civil</h4>
+          <p>
+            Atuação em indenizações, responsabilidade civil, contratos e resolução de conflitos.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h4>Direito Imobiliário</h4>
+          <p>
+            Regularização de imóveis, análise documental, contratos e consultoria patrimonial.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h4>Direito Tributário</h4>
+          <p>
+            Planejamento tributário e atuação estratégica para redução de riscos fiscais.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h4>Consultoria Preventiva</h4>
+          <p>
+            Orientação jurídica preventiva para evitar conflitos e fortalecer decisões estratégicas.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h4>Atendimento Premium</h4>
+          <p>
+            Atendimento exclusivo, reservado e focado em soluções rápidas e eficientes.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers">
+    <div class="container">
+      <div class="stats">
+
+        <div class="stat-box">
+          <h3>+12</h3>
+          <p>Anos de experiência</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>+950</h3>
+          <p>Clientes atendidos</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>98%</h3>
+          <p>Satisfação dos clientes</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>24h</h3>
+          <p>Resposta rápida</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Seu caso merece atenção estratégica.</h2>
+
+      <p>
+        Entre em contato com nossa equipe e receba um atendimento jurídico personalizado.
+      </p>
+
+      <a href="https://wa.me/5547999999999" class="btn">Entrar em Contato</a>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Contato</h2>
+        <p>
+          Fale com nossa equipe e solicite um atendimento.
+        </p>
+      </div>
+
+      <div class="contact">
+
+        <div class="contact-info">
+          <h3>Valença & Associados</h3>
+
+          <p>📍 Balneário Camboriú - SC</p>
+          <p>📞 (47) 99999-9999</p>
+          <p>✉ contato@valencaadv.com.br</p>
+
+          <p>
+            Atendimento com hora marcada, presencial e online.
+          </p>
+        </div>
+
+        <form>
+          <input type="text" placeholder="Seu nome" required>
+          <input type="email" placeholder="Seu e-mail" required>
+          <input type="text" placeholder="Seu telefone">
+          <textarea placeholder="Descreva sua necessidade"></textarea>
+          <button class="btn">Enviar Mensagem</button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Valença & Associados - Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/5547999999999" target="_blank">
+    ☎
+  </a>
+
+</body>
+</html>
